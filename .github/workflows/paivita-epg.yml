@@ -26,20 +26,23 @@ jobs:
         sudo apt-get install -y xmltv-util
 
     - name: Lataa, pura ja yhdistä Open-EPG-lähteet
-      run: |
-        # Haetaan kaikki lähteet pakattuina (.xml.gz)
-        curl -sL "https://www.open-epg.com/files/finland4.xml.gz" | zcat > f4.xml
-        curl -sL "https://www.open-epg.com/files/sweden.xml.gz" | zcat > se.xml
-        curl -sL "https://www.open-epg.com/files/unitedkingdom.xml.gz" | zcat > uk.xml
-        curl -sL "https://www.open-epg.com/generate/DtpfnFX8Tu.xml.gz" | zcat > custom.xml
+            run: |
+          set -euo pipefail
 
-        # Yhdistetään lähteet vaiheittain tv_merge-komennolla
-        tv_merge -i f4.xml -m se.xml -o temp1.xml
-        tv_merge -i temp1.xml -m uk.xml -o temp2.xml
-        tv_merge -i temp2.xml -m custom.xml -o opas.xml
+          # Haetaan lähteet pakattuina (.xml.gz)
+          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/finland4.xml.gz" | zcat > f4.xml
+          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/sweden.xml.gz" | zcat > se.xml
+          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/unitedkingdom.xml.gz" | zcat > uk.xml
+          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/generate/DtpfnFX8Tu.xml.gz" | zcat > custom.xml
 
-        # Siivotaan väliaikaiset tiedostot pois
-        rm f4.xml se.xml uk.xml custom.xml temp1.xml temp2.xml
+          # Yhdistetään lähteet vaiheittain tv_merge-komennolla
+          tv_merge -i f4.xml -m se.xml -o temp1.xml
+          tv_merge -i temp1.xml -m uk.xml -o temp2.xml
+          tv_merge -i temp2.xml -m custom.xml -o opas.xml
+
+          # Siivotaan väliaikaiset tiedostot pois
+          rm -f f4.xml se.xml uk.xml custom.xml temp1.xml temp2.xml
+
 
     - name: Commit ja Push muutokset
       run: |
