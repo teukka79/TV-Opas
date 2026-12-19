@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
 
           # Haetaan lähteet pakattuina (.xml.gz)
-          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/finland.xml.gz" | zcat > f4.xml
+          curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/finland.xml.gz" | zcat > fi.xml
           curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/sweden.xml.gz" | zcat > se.xml
           curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/files/unitedkingdom.xml.gz" | zcat > uk.xml
           curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/generate/DtpfnFX8Tu.xml.gz" | zcat > custom.xml
