@@ -36,12 +36,12 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 5 "https://www.open-epg.com/generate/DtpfnFX8Tu.xml.gz" | zcat > custom.xml
 
           # Yhdistetään lähteet vaiheittain tv_merge-komennolla
-          tv_merge -i f4.xml -m se.xml -o temp1.xml
+          tv_merge -i fi.xml -m se.xml -o temp1.xml
           tv_merge -i temp1.xml -m uk.xml -o temp2.xml
           tv_merge -i temp2.xml -m custom.xml -o opas.xml
 
           # Siivotaan väliaikaiset tiedostot pois
-          rm -f f4.xml se.xml uk.xml custom.xml temp1.xml temp2.xml
+          rm -f fi.xml se.xml uk.xml custom.xml temp1.xml temp2.xml
 
 
     - name: Commit ja Push muutokset
